@@ -97,7 +97,7 @@
       color: var(--muted);
     }
 
-    /* Khu vực Vé xe có cộng trừ */
+    /* Khu vực Vé xe nhập công thức tự do */
     .ve-box {
       background: #f8fafc;
       border: 1px solid var(--border);
@@ -112,6 +112,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .item-name {
@@ -126,6 +127,23 @@
       font-weight: 500;
     }
 
+    .right-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .count-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
     .money-pill {
       font-size: 17px;
       font-weight: 800;
@@ -134,28 +152,111 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 8px;
-      min-width: 82px;
+      min-width: 78px;
       text-align: right;
+      white-space: nowrap;
     }
 
-    .calc-controls {
+    /* Ô nhập biểu thức */
+    .formula-input-wrap {
+      position: relative;
       display: flex;
-      gap: 8px;
-      align-items: stretch;
+      align-items: center;
     }
 
-    .num-input {
-      flex: 1;
-      min-width: 0;
-      height: 46px;
+    .formula-input {
+      width: 100%;
+      height: 48px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
-      padding: 0 12px;
+      padding: 0 38px 0 12px;
       font-size: 19px;
       font-weight: 700;
+      color: var(--primary);
+      outline: none;
+      letter-spacing: 0.3px;
+    }
+
+    .formula-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .formula-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .clear-field-btn {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 15px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-field-btn.visible {
+      display: flex;
+    }
+
+    /* Thanh phím dấu nhanh */
+    .quick-ops {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .op-key {
+      height: 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
       color: var(--text);
-      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .op-key:active {
+      background: #e2e8f0;
+      transform: scale(0.96);
+    }
+
+    .op-key.plus {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    .op-key.minus {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    /* Hàng Oto & Tiền mặt */
+    .num-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--text);
       outline: none;
       -moz-appearance: textfield;
     }
@@ -171,76 +272,6 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    .op-btn {
-      width: 48px;
-      height: 46px;
-      border: none;
-      border-radius: 10px;
-      font-size: 24px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.08s ease, background-color 0.15s ease;
-    }
-
-    .op-btn:active {
-      transform: scale(0.94);
-    }
-
-    .btn-plus {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1.5px solid #bfdbfe;
-    }
-
-    .btn-minus {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1.5px solid #fecaca;
-    }
-
-    /* Thanh hiển thị phép tính chi tiết */
-    .formula-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed #cbd5e1;
-      font-size: 13px;
-    }
-
-    .formula-text {
-      color: var(--muted);
-      word-break: break-word;
-      line-height: 1.4;
-    }
-
-    .formula-total-count {
-      font-weight: 800;
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .btn-undo {
-      background: #e2e8f0;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-undo:active {
-      background: #cbd5e1;
-    }
-
-    /* Hàng Oto & Tiền mặt */
     .inline-row {
       display: flex;
       align-items: center;
@@ -253,9 +284,10 @@
     }
 
     .inline-row .mid-input {
-      width: 105px;
+      width: 100px;
       height: 44px;
       font-size: 18px;
+      text-align: center;
     }
 
     .cash-input {
@@ -263,7 +295,7 @@
       height: 46px;
       font-size: 19px;
       text-align: right;
-      padding-right: 12px;
+      padding: 0 12px;
     }
 
     /* Dòng tổng cộng */
@@ -380,28 +412,39 @@
     <div class="card">
       <div class="section-label">1. Số lượng vé</div>
 
-      <!-- Vé xe có nút cộng trừ -->
+      <!-- Vé xe nhập biểu thức tự chỉnh sửa -->
       <div class="ve-box">
         <div class="row-top">
           <div>
             <div class="item-name">Vé xe</div>
             <div class="item-sub">Đơn giá: × 5</div>
           </div>
-          <div class="money-pill">= <span id="tien-ve">0</span></div>
-        </div>
-
-        <div class="calc-controls">
-          <input type="number" id="ve-input" class="num-input" inputmode="numeric" pattern="[0-9]*" placeholder="Nhập số vé..." />
-          <button type="button" class="op-btn btn-plus" id="btn-plus" aria-label="Cộng thêm">+</button>
-          <button type="button" class="op-btn btn-minus" id="btn-minus" aria-label="Trừ bớt">−</button>
-        </div>
-
-        <div class="formula-bar" id="formula-bar" style="display: none;">
-          <div class="formula-text" id="formula-text"></div>
-          <div style="display: flex; align-items: center; gap: 6px;">
-            <span class="formula-total-count" id="ve-total-badge">0 vé</span>
-            <button type="button" class="btn-undo" id="btn-undo">Hoàn tác</button>
+          <div class="right-badges">
+            <div class="count-pill" id="ve-count-pill">0 vé</div>
+            <div class="money-pill">= <span id="tien-ve">0</span></div>
           </div>
+        </div>
+
+        <div class="formula-input-wrap">
+          <input
+            type="text"
+            id="ve-formula"
+            class="formula-input"
+            inputmode="decimal"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="VD: 200-43+60"
+          />
+          <button type="button" class="clear-field-btn" id="btn-clear-ve" aria-label="Xóa ô vé">×</button>
+        </div>
+
+        <div class="quick-ops">
+          <button type="button" class="op-key plus" data-op="+">+</button>
+          <button type="button" class="op-key minus" data-op="-">−</button>
+          <button type="button" class="op-key" data-op="*">×</button>
+          <button type="button" class="op-key" data-op="(">(</button>
+          <button type="button" class="op-key" data-op=")">)</button>
         </div>
       </div>
 
@@ -451,10 +494,12 @@
   </div>
 
   <script>
-    const veInput = document.getElementById('ve-input');
+    const veFormulaInput = document.getElementById('ve-formula');
+    const btnClearVe = document.getElementById('btn-clear-ve');
     const otoInput = document.getElementById('oto-input');
     const tienMatInput = document.getElementById('tien-mat');
 
+    const elVeCountPill = document.getElementById('ve-count-pill');
     const elTienVe = document.getElementById('tien-ve');
     const elTienOto = document.getElementById('tien-oto');
     const elTongCong = document.getElementById('tong-cong');
@@ -462,15 +507,6 @@
     const elCkBox = document.getElementById('ck-box');
     const elCkSub = document.getElementById('ck-sub');
     const elNgayThang = document.getElementById('ngay-thang');
-
-    const formulaBar = document.getElementById('formula-bar');
-    const formulaText = document.getElementById('formula-text');
-    const veTotalBadge = document.getElementById('ve-total-badge');
-
-    // Mảng lưu các bước cộng/trừ: [{ op: '+', val: 120 }, { op: '-', val: 3 }]
-    let veSteps = [];
-    // Toán tử đang chờ cho số chuẩn bị nhập ('+' hoặc '-')
-    let pendingOp = '+';
 
     function getTodayStr() {
       const now = new Date();
@@ -481,79 +517,91 @@
     }
 
     function formatDot(num) {
-      return num.toLocaleString('vi-VN');
+      return Math.round(num).toLocaleString('vi-VN');
     }
 
-    function getTotalVe() {
-      let total = 0;
-      for (const step of veSteps) {
-        total = step.op === '+' ? total + step.val : total - step.val;
-      }
-      const currentVal = parseInt(veInput.value, 10);
-      if (!isNaN(currentVal) && currentVal > 0) {
-        total = pendingOp === '+' ? total + currentVal : total - currentVal;
-      }
-      return Math.max(0, total);
-    }
+    // Bộ tính biểu thức toán học an toàn (hỗ trợ +, -, *, /, ngoặc đơn)
+    function evaluateMath(rawStr) {
+      if (!rawStr) return 0;
 
-    function renderFormula() {
-      const currentVal = parseInt(veInput.value, 10);
-      const hasCurrent = !isNaN(currentVal) && currentVal > 0;
+      // Chuẩn hóa ký tự toán học và bỏ dấu '=' ở đầu nếu có
+      let expr = rawStr
+        .trim()
+        .replace(/^=+/, '')
+        .replace(/[−–—]/g, '-')
+        .replace(/[×xX]/g, '*')
+        .replace(/[÷:]/g, '/')
+        .replace(/,/g, '.')
+        .replace(/\s+/g, '');
 
-      if (veSteps.length === 0) {
-        formulaBar.style.display = 'none';
-        return;
-      }
+      // Nếu người dùng đang gõ dở phép tính ở cuối (VD: "200-43+"), tạm bỏ dấu thừa cuối để giữ kết quả trước đó
+      expr = expr.replace(/[+\-*/.(]+$/, '');
+      if (!expr) return 0;
 
-      formulaBar.style.display = 'flex';
-      let parts = [];
-      veSteps.forEach((step, idx) => {
-        if (idx === 0) {
-          parts.push(step.op === '-' ? `−${step.val}` : `${step.val}`);
-        } else {
-          parts.push(`${step.op === '+' ? '+' : '−'} ${step.val}`);
+      // Chỉ cho phép số, toán tử cơ bản và dấu ngoặc
+      if (!/^[0-9+\-*/().]+$/.test(expr)) return 0;
+
+      let pos = 0;
+
+      function parseExpression() {
+        let left = parseTerm();
+        while (pos < expr.length && (expr[pos] === '+' || expr[pos] === '-')) {
+          const op = expr[pos++];
+          const right = parseTerm();
+          left = op === '+' ? left + right : left - right;
         }
-      });
-
-      if (hasCurrent) {
-        parts.push(`${pendingOp === '+' ? '+' : '−'} ${currentVal}`);
-      } else {
-        parts.push(`${pendingOp === '+' ? '+' : '−'} ...`);
+        return left;
       }
 
-      formulaText.textContent = parts.join(' ');
-      veTotalBadge.textContent = `= ${getTotalVe()} vé`;
-    }
-
-    function applyOperator(op) {
-      const currentVal = parseInt(veInput.value, 10);
-      if (!isNaN(currentVal) && currentVal > 0) {
-        veSteps.push({ op: pendingOp, val: currentVal });
-        veInput.value = '';
-        pendingOp = op;
-      } else if (veSteps.length > 0) {
-        // Nếu ô đang trống thì đổi dấu đang chờ
-        pendingOp = op;
+      function parseTerm() {
+        let left = parseFactor();
+        while (pos < expr.length && (expr[pos] === '*' || expr[pos] === '/')) {
+          const op = expr[pos++];
+          const right = parseFactor();
+          if (op === '*') left *= right;
+          else left = right !== 0 ? left / right : 0;
+        }
+        return left;
       }
-      veInput.focus();
-      updateAll();
-    }
 
-    function undoLastStep() {
-      if (veInput.value !== '') {
-        veInput.value = '';
-      } else if (veSteps.length > 0) {
-        const last = veSteps.pop();
-        pendingOp = last.op;
-        veInput.value = last.val;
+      function parseFactor() {
+        if (expr[pos] === '+') {
+          pos++;
+          return parseFactor();
+        }
+        if (expr[pos] === '-') {
+          pos++;
+          return -parseFactor();
+        }
+        if (expr[pos] === '(') {
+          pos++;
+          const val = parseExpression();
+          if (expr[pos] === ')') pos++;
+          return val;
+        }
+        const start = pos;
+        while (pos < expr.length && /[0-9.]/.test(expr[pos])) {
+          pos++;
+        }
+        if (start === pos) return 0;
+        const num = parseFloat(expr.slice(start, pos));
+        return isNaN(num) ? 0 : num;
       }
-      updateAll();
+
+      try {
+        const result = parseExpression();
+        if (!isFinite(result) || isNaN(result)) return 0;
+        return Math.max(0, Math.round(result));
+      } catch (e) {
+        return 0;
+      }
     }
 
     function updateAll() {
-      renderFormula();
+      const rawFormula = veFormulaInput.value;
+      btnClearVe.classList.toggle('visible', rawFormula.length > 0);
 
-      const soVe = getTotalVe();
+      const soVe = evaluateMath(rawFormula);
       const soOto = Math.max(0, parseInt(otoInput.value, 10) || 0);
       const tienMat = Math.max(0, parseInt(tienMatInput.value, 10) || 0);
 
@@ -562,6 +610,7 @@
       const tongCong = tienVe + tienOto;
       const chuyenKhoan = tongCong - tienMat;
 
+      elVeCountPill.textContent = `${formatDot(soVe)} vé`;
       elTienVe.textContent = formatDot(tienVe);
       elTienOto.textContent = formatDot(tienOto);
       elTongCong.textContent = formatDot(tongCong);
@@ -579,12 +628,36 @@
       saveState();
     }
 
+    // Chèn dấu toán học ngay tại vị trí con trỏ mà không làm mất bàn phím
+    document.querySelectorAll('.op-key').forEach(btn => {
+      const insertOp = (e) => {
+        e.preventDefault();
+        const op = btn.getAttribute('data-op');
+        const start = veFormulaInput.selectionStart ?? veFormulaInput.value.length;
+        const end = veFormulaInput.selectionEnd ?? veFormulaInput.value.length;
+        const val = veFormulaInput.value;
+
+        veFormulaInput.value = val.slice(0, start) + op + val.slice(end);
+        veFormulaInput.focus();
+        const newPos = start + op.length;
+        veFormulaInput.setSelectionRange(newPos, newPos);
+        updateAll();
+      };
+
+      btn.addEventListener('mousedown', insertOp);
+      btn.addEventListener('touchstart', insertOp, { passive: false });
+    });
+
+    btnClearVe.addEventListener('click', () => {
+      veFormulaInput.value = '';
+      veFormulaInput.focus();
+      updateAll();
+    });
+
     function saveState() {
-      localStorage.setItem('ve_xe_v2', JSON.stringify({
+      localStorage.setItem('ve_xe_v3', JSON.stringify({
         date: getTodayStr(),
-        veSteps,
-        pendingOp,
-        veCurrent: veInput.value,
+        veFormula: veFormulaInput.value,
         oto: otoInput.value,
         tienMat: tienMatInput.value
       }));
@@ -594,44 +667,36 @@
       const today = getTodayStr();
       elNgayThang.textContent = today;
 
-      const raw = localStorage.getItem('ve_xe_v2');
+      const raw = localStorage.getItem('ve_xe_v3');
       if (!raw) return;
       try {
         const data = JSON.parse(raw);
-        // Nếu sang ngày mới thì tự động làm mới số liệu
         if (data.date && data.date !== today) {
-          localStorage.removeItem('ve_xe_v2');
+          localStorage.removeItem('ve_xe_v3');
           return;
         }
-        veSteps = Array.isArray(data.veSteps) ? data.veSteps : [];
-        pendingOp = data.pendingOp === '-' ? '-' : '+';
-        veInput.value = data.veCurrent || '';
+        veFormulaInput.value = data.veFormula || '';
         otoInput.value = data.oto || '';
         tienMatInput.value = data.tienMat || '';
       } catch (e) {}
     }
 
-    document.getElementById('btn-plus').addEventListener('click', () => applyOperator('+'));
-    document.getElementById('btn-minus').addEventListener('click', () => applyOperator('-'));
-    document.getElementById('btn-undo').addEventListener('click', undoLastStep);
-
-    [veInput, otoInput, tienMatInput].forEach(el => {
+    [veFormulaInput, otoInput, tienMatInput].forEach(el => {
       el.addEventListener('input', updateAll);
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-      veSteps = [];
-      pendingOp = '+';
-      veInput.value = '';
+      veFormulaInput.value = '';
       otoInput.value = '';
       tienMatInput.value = '';
       elNgayThang.textContent = getTodayStr();
-      localStorage.removeItem('ve_xe_v2');
+      localStorage.removeItem('ve_xe_v3');
       updateAll();
     });
 
     document.getElementById('btn-copy').addEventListener('click', async () => {
-      const soVe = getTotalVe();
+      const rawFormula = veFormulaInput.value.trim().replace(/^=+/, '');
+      const soVe = evaluateMath(rawFormula);
       const soOto = Math.max(0, parseInt(otoInput.value, 10) || 0);
       const tienMat = Math.max(0, parseInt(tienMatInput.value, 10) || 0);
       const tienVe = soVe * 5;
@@ -639,9 +704,14 @@
       const tongCong = tienVe + tienOto;
       const chuyenKhoan = tongCong - tienMat;
 
+      const hasFormula = /[+\-*/()]/.test(rawFormula);
+      const veLine = hasFormula
+        ? `- Vé xe: ${soVe} (${rawFormula}) = ${formatDot(tienVe)}`
+        : `- Vé xe: ${soVe} (= ${formatDot(tienVe)})`;
+
       const text = [
         `VÉ XE ${elNgayThang.textContent.trim()}`,
-        `- Vé xe: ${soVe} (= ${formatDot(tienVe)})`,
+        veLine,
         `- Oto: ${soOto} (= ${formatDot(tienOto)})`,
         `Tổng cộng: ${formatDot(tongCong)}`,
         `- Tiền mặt: ${formatDot(tienMat)}`,
