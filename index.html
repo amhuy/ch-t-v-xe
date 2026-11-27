@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tính Tiền Vé Xe</title>
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tải font Inter tối ưu hiển thị số liệu trên di động -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ẩn nút tăng giảm mặc định của input number */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Căn thẳng hàng các chữ số khi thay đổi giá trị */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col items-center px-3.5 py-5 antialiased">
+
+  <!-- Khung ứng dụng mobile-first (tối đa 430px) -->
+  <main class="w-full max-w-[430px] mx-auto space-y-4 pb-16">
+
+    <!-- 1. Thẻ Tiêu đề & Ngày tháng (chạm trực tiếp để chỉnh sửa ngày) -->
+    <header class="bg-white rounded-[16px] shadow-[0_2px_12px_-2px_rgba(15,23,42,0.06)] border border-slate-200/80 px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <!-- Icon vé xe -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+            <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+          </svg>
+        </div>
+        <h1 class="text-[19px] font-extrabold tracking-tight text-slate-900 select-none">
+          VÉ XE
+        </h1>
+      </div>
+
+      <!-- Ô ngày tháng cho phép chạm để sửa trực tiếp -->
+      <label for="ngay-thang" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/70 focus-within:bg-blue-50 focus-within:ring-2 focus-within:ring-blue-500/30 px-3 py-1.5 rounded-xl border border-slate-200/80 transition-all cursor-text">
+        <span
+          id="ngay-thang"
+          contenteditable="true"
+          spellcheck="false"
+          role="textbox"
+          aria-label="Ngày tháng"
+          title="Chạm để sửa ngày"
+          class="text-[15px] font-bold text-slate-800 outline-none tabular-nums min-w-[84px] text-center"
+        ></span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+        </svg>
+      </label>
+    </header>
+
+    <!-- 2. Bảng 1: Tính doanh thu vé -->
+    <section aria-label="Tính doanh thu vé" class="bg-white rounded-[16px] shadow-[0_4px_20px_-4px_rgba(15,23,42,0.07)] border border-slate-200/80 overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Doanh thu vé</span>
+        <span class="text-xs text-slate-400">Nhập số lượng</span>
+      </div>
+
+      <div class="divide-y divide-slate-100">
+        <!-- Mục 1: Vé xe (× 5) -->
+        <div class="px-4 py-3.5 flex items-center justify-between gap-2">
+          <div class="w-[34%] shrink-0 select-none">
+            <div class="text-[16px] font-semibold text-slate-800 leading-tight">Vé xe</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[12px] font-semibold tabular-nums">
+              × 5
+            </span>
+          </div>
+
+          <div class="w-[33%]">
+            <input
+              type="number"
+              id="ve-xe"
+              inputmode="numeric"
+              min="0"
+              placeholder="0"
+              aria-label="Số lượng vé xe"
+              class="w-full h-12 rounded-xl bg-slate-50 border border-slate-200 text-center text-[18px] font-bold text-slate-900 tabular-nums outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
+            />
+          </div>
+
+          <div class="w-[33%] text-right select-none">
+            <span class="text-[15px] font-medium text-slate-400 mr-0.5">=</span>
+            <span id="tien-ve" class="text-[18px] font-bold text-slate-800 tabular-nums">0</span>
+          </div>
+        </div>
+
+        <!-- Mục 2: Oto (× 30) -->
+        <div class="px-4 py-3.5 flex items-center justify-between gap-2">
+          <div class="w-[34%] shrink-0 select-none">
+            <div class="text-[16px] font-semibold text-slate-800 leading-tight">Oto</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[12px] font-semibold tabular-nums">
+              × 30
+            </span>
+          </div>
+
+          <div class="w-[33%]">
+            <input
+              type="number"
+              id="oto"
+              inputmode="numeric"
+              min="0"
+              placeholder="0"
+              aria-label="Số lượng ô tô"
+              class="w-full h-12 rounded-xl bg-slate-50 border border-slate-200 text-center text-[18px] font-bold text-slate-900 tabular-nums outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
+            />
+          </div>
+
+          <div class="w-[33%] text-right select-none">
+            <span class="text-[15px] font-medium text-slate-400 mr-0.5">=</span>
+            <span id="tien-oto" class="text-[18px] font-bold text-slate-800 tabular-nums">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dòng Tổng cộng (nền vàng nhạt #FEF3C7, chữ đậm) -->
+      <div class="bg-[#FEF3C7] border-t border-amber-200/90 px-4 py-4 flex items-center justify-between select-none">
+        <span class="text-[17px] font-bold text-amber-950">Tổng cộng</span>
+        <span id="tong-cong" class="text-[22px] font-extrabold text-amber-950 tabular-nums tracking-tight">0</span>
+      </div>
+    </section>
+
+    <!-- 3. Bảng 2: Phân bổ tiền thu -->
+    <section aria-label="Phân bổ tiền thu" class="bg-white rounded-[16px] shadow-[0_4px_20px_-4px_rgba(15,23,42,0.07)] border border-slate-200/80 overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Phân bổ tiền thu</span>
+        <span class="text-xs text-slate-400">Tự tính chuyển khoản</span>
+      </div>
+
+      <div class="divide-y divide-slate-100">
+        <!-- Mục 1: Tiền mặt (nhập tay) -->
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <label for="tien-mat" class="w-[44%] shrink-0 text-[16px] font-semibold text-slate-800 select-none cursor-pointer">
+            Tiền mặt
+          </label>
+
+          <div class="w-[56%]">
+            <input
+              type="number"
+              id="tien-mat"
+              inputmode="numeric"
+              min="0"
+              placeholder="0"
+              aria-label="Số tiền mặt thực thu"
+              class="w-full h-12 rounded-xl bg-slate-50 border border-slate-200 px-3 text-right text-[18px] font-bold text-slate-900 tabular-nums outline-none transition-all focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15"
+            />
+          </div>
+        </div>
+
+        <!-- Mục 2: Chuyển khoản (Tự động = Tổng cộng - Tiền mặt) -->
+        <div class="px-4 py-3.5 flex items-center justify-between gap-3">
+          <div class="w-[44%] shrink-0 select-none">
+            <div class="text-[16px] font-semibold text-slate-800 leading-tight">Chuyển khoản</div>
+            <div class="text-[12px] text-slate-400 mt-0.5">Tổng − Tiền mặt</div>
+          </div>
+
+          <div class="w-[56%]">
+            <div
+              id="box-chuyen-khoan"
+              class="w-full min-h-[48px] rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 flex flex-col items-end justify-center transition-colors select-none"
+            >
+              <span id="chuyen-khoan" class="text-[19px] font-extrabold text-sky-700 tabular-nums leading-tight">
+                0
+              </span>
+              <span id="canh-bao-ck" class="hidden text-[11px] font-semibold text-rose-600 mt-0.5">
+                Tiền mặt vượt tổng
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dòng Tổng thu (nền vàng nhạt #FEF3C7, chữ đậm) -->
+      <div class="bg-[#FEF3C7] border-t border-amber-200/90 px-4 py-4 flex items-center justify-between select-none">
+        <span class="text-[17px] font-bold text-amber-950">Tổng thu</span>
+        <span id="tong-thu" class="text-[22px] font-extrabold text-amber-950 tabular-nums tracking-tight">0</span>
+      </div>
+    </section>
+
+    <!-- 4. Thanh nút tiện ích: Copy báo cáo & Xóa số -->
+    <footer class="pt-1 flex items-center gap-2.5">
+      <button
+        type="button"
+        id="btn-copy"
+        class="flex-1 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-[15px] shadow-sm shadow-blue-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer select-none"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+        </svg>
+        <span id="btn-copy-text">Copy báo cáo</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-reset"
+        class="h-12 px-4 rounded-xl bg-white hover:bg-slate-50 active:bg-slate-100 active:scale-[0.99] text-slate-700 border border-slate-200 font-semibold text-[15px] shadow-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+        </svg>
+        <span>Xóa số</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- Thông báo nổi (Toast) khi sao chép hoặc xóa số -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 text-white text-[14px] font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none translate-y-2 transition-all duration-200"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-message">Đã sao chép!</span>
+  </div>
+
+  <script>
+    (function () {
+      // Khóa lưu trữ trong localStorage
+      const STORAGE_KEY = 've_xe_mobile_v2';
+
+      // Giá trị mẫu mặc định khi mở ứng dụng lần đầu tiên
+      const DEFAULT_SAMPLES = {
+        veXe: '217',
+        oto: '2',
+        tienMat: '635'
+      };
+
+      // Các phần tử DOM
+      const elNgayThang = document.getElementById('ngay-thang');
+      const inputVeXe = document.getElementById('ve-xe');
+      const inputOto = document.getElementById('oto');
+      const inputTienMat = document.getElementById('tien-mat');
+
+      const elTienVe = document.getElementById('tien-ve');
+      const elTienOto = document.getElementById('tien-oto');
+      const elTongCong = document.getElementById('tong-cong');
+
+      const boxChuyenKhoan = document.getElementById('box-chuyen-khoan');
+      const elChuyenKhoan = document.getElementById('chuyen-khoan');
+      const elCanhBaoCk = document.getElementById('canh-bao-ck');
+      const elTongThu = document.getElementById('tong-thu');
+
+      const btnCopy = document.getElementById('btn-copy');
+      const btnCopyText = document.getElementById('btn-copy-text');
+      const btnReset = document.getElementById('btn-reset');
+      const elToast = document.getElementById('toast');
+      const elToastMsg = document.getElementById('toast-message');
+
+      let toastTimer = null;
+
+      // Lấy ngày hôm nay theo định dạng DD/MM/YYYY
+      function getTodayFormatted() {
+        const now = new Date();
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = now.getFullYear();
+        return `${day}/${month}/${year}`;
+      }
+
+      // Định dạng số có dấu chấm phân cách hàng nghìn chuẩn Việt Nam (ví dụ: 1.145)
+      function formatVN(num) {
+        const isNegative = num < 0;
+        const formatted = Math.abs(Math.round(num)).toLocaleString('vi-VN');
+        return isNegative ? `-${formatted}` : formatted;
+      }
+
+      // Chuyển chuỗi người dùng nhập thành số nguyên không âm
+      function parseSafeInt(raw) {
+        const digits = String(raw || '').replace(/[^0-9]/g, '');
+        const parsed = parseInt(digits, 10);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+
+      // Hiển thị thông báo nhanh (Toast)
+      function showToast(message) {
+        elToastMsg.textContent = message;
+        elToast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        elToast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          elToast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2000);
+      }
+
+      // Lưu dữ liệu hiện tại vào localStorage
+      function saveState() {
+        try {
+          const state = {
+            ngay: elNgayThang.textContent.trim() || getTodayFormatted(),
+            veXe: inputVeXe.value,
+            oto: inputOto.value,
+            tienMat: inputTienMat.value
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Bỏ qua nếu trình duyệt hạn chế lưu trữ
+        }
+      }
+
+      // Nạp dữ liệu từ localStorage hoặc điền số mẫu nếu mở lần đầu
+      function loadState() {
+        elNgayThang.textContent = getTodayFormatted();
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            const saved = JSON.parse(raw);
+            if (saved.ngay) elNgayThang.textContent = saved.ngay;
+            inputVeXe.value = saved.veXe ?? '';
+            inputOto.value = saved.oto ?? '';
+            inputTienMat.value = saved.tienMat ?? '';
+            return;
+          }
+        } catch (e) {
+          // Nếu lỗi đọc dữ liệu, chuyển sang nạp mẫu mặc định
+        }
+
+        // Lần đầu mở ứng dụng -> nạp bộ số liệu mẫu
+        inputVeXe.value = DEFAULT_SAMPLES.veXe;
+        inputOto.value = DEFAULT_SAMPLES.oto;
+        inputTienMat.value = DEFAULT_SAMPLES.tienMat;
+      }
+
+      // Tính toán toàn bộ số liệu theo logic yêu cầu
+      function updateCalculations() {
+        const soVe = parseSafeInt(inputVeXe.value);
+        const soOto = parseSafeInt(inputOto.value);
+        const tienMat = parseSafeInt(inputTienMat.value);
+
+        // 1. Doanh thu vé
+        const tienVe = soVe * 5;
+        const tienOto = soOto * 30;
+        const tongCong = tienVe + tienOto;
+
+        // 2. Phân bổ tiền thu: Chuyển khoản = Tổng cộng - Tiền mặt
+        const chuyenKhoan = tongCong - tienMat;
+        const tongThu = tienMat + chuyenKhoan;
+
+        // Cập nhật giao diện Bảng 1
+        elTienVe.textContent = formatVN(tienVe);
+        elTienOto.textContent = formatVN(tienOto);
+        elTongCong.textContent = formatVN(tongCong);
+
+        // Cập nhật giao diện Bảng 2
+        elChuyenKhoan.textContent = formatVN(chuyenKhoan);
+        elTongThu.textContent = formatVN(tongThu);
+
+        // Đổi trạng thái màu của ô Chuyển khoản nếu Tiền mặt vượt Tổng cộng
+        if (tienMat > tongCong) {
+          boxChuyenKhoan.className =
+            'w-full min-h-[48px] rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 flex flex-col items-end justify-center transition-colors select-none';
+          elChuyenKhoan.className = 'text-[19px] font-extrabold text-rose-600 tabular-nums leading-tight';
+          elCanhBaoCk.classList.remove('hidden');
+        } else {
+          boxChuyenKhoan.className =
+            'w-full min-h-[48px] rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 flex flex-col items-end justify-center transition-colors select-none';
+          elChuyenKhoan.className = 'text-[19px] font-extrabold text-sky-700 tabular-nums leading-tight';
+          elCanhBaoCk.classList.add('hidden');
+        }
+
+        saveState();
+      }
+
+      // Tạo nội dung tóm tắt báo cáo để gửi Zalo/tin nhắn
+      function buildReportText() {
+        const ngay = elNgayThang.textContent.trim() || getTodayFormatted();
+        const soVe = parseSafeInt(inputVeXe.value);
+        const soOto = parseSafeInt(inputOto.value);
+        const tienMat = parseSafeInt(inputTienMat.value);
+
+        const tienVe = soVe * 5;
+        const tienOto = soOto * 30;
+        const tongCong = tienVe + tienOto;
+        const chuyenKhoan = tongCong - tienMat;
+        const tongThu = tienMat + chuyenKhoan;
+
+        return [
+          `VÉ XE ${ngay}`,
+          `• Vé xe: ${formatVN(soVe)} × 5 = ${formatVN(tienVe)}`,
+          `• Oto: ${formatVN(soOto)} × 30 = ${formatVN(tienOto)}`,
+          `Tổng cộng: ${formatVN(tongCong)}`,
+          `------------------`,
+          `• Tiền mặt: ${formatVN(tienMat)}`,
+          `• Chuyển khoản: ${formatVN(chuyenKhoan)}`,
+          `Tổng thu: ${formatVN(tongThu)}`
+        ].join('\n');
+      }
+
+      // Sao chép văn bản vào clipboard (tương thích cả iframe và trình duyệt di động)
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Bỏ qua nếu không thể sao chép
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // Lắng nghe sự kiện nhập số
+      [inputVeXe, inputOto, inputTienMat].forEach((inputEl) => {
+        inputEl.addEventListener('input', () => {
+          // Chỉ giữ lại các chữ số nguyên dương
+          if (/[^0-9]/.test(inputEl.value)) {
+            inputEl.value = inputEl.value.replace(/[^0-9]/g, '');
+          }
+          updateCalculations();
+        });
+      });
+
+      // Chỉnh sửa ngày trực tiếp
+      elNgayThang.addEventListener('input', saveState);
+      elNgayThang.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          elNgayThang.blur();
+        }
+      });
+
+      // Nút Copy báo cáo
+      btnCopy.addEventListener('click', () => {
+        const report = buildReportText();
+        copyTextToClipboard(report);
+
+        btnCopyText.textContent = 'Đã sao chép!';
+        showToast('Đã sao chép!');
+        setTimeout(() => {
+          btnCopyText.textContent = 'Copy báo cáo';
+        }, 2000);
+      });
+
+      // Nút Xóa số (reset về trống cho ngày mới)
+      btnReset.addEventListener('click', () => {
+        inputVeXe.value = '';
+        inputOto.value = '';
+        inputTienMat.value = '';
+        updateCalculations();
+        showToast('Đã xóa số liệu!');
+        inputVeXe.focus();
+      });
+
+      // Khởi chạy ứng dụng
+      loadState();
+      updateCalculations();
+    })();
+  </script>
+</body>
+</html>
