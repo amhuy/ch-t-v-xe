@@ -425,20 +425,47 @@
   gap: 8px; /* Khoảng cách giữa nút + và − */
   width: 100%;
 }
-    .right-badges {
-  margin-left: auto; /* Đẩy toàn bộ 2 thẻ này sang sát bên phải */
+ .quick-ops {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Chia làm 5 phần bằng nhau */
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+/* Nút + và − nằm ngang ở cột 1 và cột 2 (chiếm 2 phần bên trái) */
+.quick-ops .op-key {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
   display: flex;
   align-items: center;
-  gap: 8px; /* Khoảng cách giữa 2 thẻ bên phải */
-  width:50%
+  justify-content: center;
+  box-sizing: border-box;
 }
-.aaaa {
-  margin-right: auto; /* Đẩy toàn bộ 2 thẻ này sang sát bên phải */
+
+/* Bỏ trống cột 3 ở giữa, đặt 2 ô kia vào cột 4 và 5 (chiếm 2 phần bên phải) */
+.quick-ops .right-badges {
+  grid-column: 4 / 6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.quick-ops .count-pill,
+.quick-ops .money-pill {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
   display: flex;
   align-items: center;
-  gap: 8px; /* Khoảng cách giữa 2 thẻ bên phải */
-  width:50%
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
+
 
 
 
@@ -478,15 +505,14 @@
         </div>
 
         <div class="quick-ops">
-          <div class="aaa">
-          <button type="button" class="op-key plus" data-op="+">+</button>
-          <button type="button" class="op-key minus" data-op="-">−</button>
-          </div>
-            <div class="right-badges">
-            <div class="count-pill" id="ve-count-pill">0 vé</div>
-            <div class="money-pill">= <span id="tien-ve">0</span></div>
-            
-          </div>
+  <button type="button" class="op-key plus" data-op="+">+</button>
+  <button type="button" class="op-key minus" data-op="-">−</button>
+  <div class="right-badges">
+    <div class="count-pill" id="ve-count-pill">0 vé</div>
+    <div class="money-pill">= <span id="tien-ve">0</span></div>
+  </div>
+</div>
+
         </div>
       </div>
 
