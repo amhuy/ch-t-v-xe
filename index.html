@@ -38,7 +38,7 @@
     }
 
     .app {
-      rwidth: 100%;
+      width: 100%;
       max-width: 430px;
       display: flex;
       flex-direction: column;
@@ -127,12 +127,6 @@
       font-weight: 500;
     }
 
-    .right-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .count-pill {
       font-size: 13px;
       font-weight: 700;
@@ -145,7 +139,7 @@
     }
 
     .money-pill {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
       background: #ffffff;
@@ -162,23 +156,6 @@
       position: relative;
       display: flex;
       align-items: center;
-    }
-    .huy{
-      width: 100%;
-      height: 48px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      background: #ffffff;
-      padding: 0 38px 0 12px;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--primary);
-      outline: none;
-      letter-spacing: 0.3px;
-      
-      text-align: center;
-
-      
     }
 
     .formula-input {
@@ -227,15 +204,19 @@
       display: flex;
     }
 
-    /* Thanh phím dấu nhanh */
+    /* Thanh phím dấu nhanh: chia 5 cột bằng nhau (2 trái - 1 trống giữa - 2 phải) */
     .quick-ops {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
+      width: 100%;
+      align-items: center;
     }
 
     .op-key {
-      height: 38px;
+      width: 100%;
+      min-width: 0;
+      height: 40px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #ffffff;
@@ -267,8 +248,30 @@
       color: var(--danger);
     }
 
+    .quick-ops .right-badges {
+      grid-column: 4 / 6;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+
+    .quick-ops .count-pill,
+    .quick-ops .money-pill {
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      overflow: hidden;
+    }
+
     /* Hàng Oto & Tiền mặt */
-    .num-input.count-pill{
+    .num-input {
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
@@ -384,6 +387,22 @@
       color: var(--danger);
     }
 
+    .huy {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
     /* Nút thao tác dưới cùng */
     .actions {
       display: grid;
@@ -416,59 +435,6 @@
     .action-btn.primary:active {
       opacity: 0.85;
     }
-    .right-badges{
-      margin-right: auto;
-    }
-    .quick-ops {
-  display: flex;
-  align-items: center;
-  gap: 8px; /* Khoảng cách giữa nút + và − */
-  width: 100%;
-}
- .quick-ops {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr); /* Chia làm 5 phần bằng nhau */
-  gap: 8px;
-  width: 100%;
-  align-items: center;
-}
-
-/* Nút + và − nằm ngang ở cột 1 và cột 2 (chiếm 2 phần bên trái) */
-.quick-ops .op-key {
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-}
-
-/* Bỏ trống cột 3 ở giữa, đặt 2 ô kia vào cột 4 và 5 (chiếm 2 phần bên phải) */
-.quick-ops .right-badges {
-  grid-column: 4 / 6;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%;
-}
-
-.quick-ops .count-pill,
-.quick-ops .money-pill {
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  white-space: nowrap;
-  box-sizing: border-box;
-}
-
-
-
-
   </style>
 </head>
 <body>
@@ -505,14 +471,12 @@
         </div>
 
         <div class="quick-ops">
-  <button type="button" class="op-key plus" data-op="+">+</button>
-  <button type="button" class="op-key minus" data-op="-">−</button>
-  <div class="right-badges">
-    <div class="count-pill" id="ve-count-pill">0 vé</div>
-    <div class="money-pill">= <span id="tien-ve">0</span></div>
-  </div>
-</div>
-
+          <button type="button" class="op-key plus" data-op="+">+</button>
+          <button type="button" class="op-key minus" data-op="-">−</button>
+          <div class="right-badges">
+            <div class="count-pill" id="ve-count-pill">0 vé</div>
+            <div class="money-pill">= <span id="tien-ve">0</span></div>
+          </div>
         </div>
       </div>
 
@@ -553,13 +517,14 @@
         <div class="amount" id="chuyen-khoan">0</div>
       </div>
     </div>
-<div class="huy">Bản quyền by Lưu Phương Huy</div>
+
+    <div class="huy">Bản quyền by Lưu Phương Huy</div>
+
     <!-- Nút tiện ích -->
     <div class="actions">
       <button type="button" class="action-btn" id="btn-reset">Xóa làm ngày mới</button>
       <button type="button" class="action-btn primary" id="btn-copy">Copy báo cáo</button>
     </div>
-    
   </div>
 
   <script>
@@ -589,11 +554,9 @@
       return Math.round(num).toLocaleString('vi-VN');
     }
 
-    // Bộ tính biểu thức toán học an toàn (hỗ trợ +, -, *, /, ngoặc đơn)
     function evaluateMath(rawStr) {
       if (!rawStr) return 0;
 
-      // Chuẩn hóa ký tự toán học và bỏ dấu '=' ở đầu nếu có
       let expr = rawStr
         .trim()
         .replace(/^=+/, '')
@@ -603,11 +566,9 @@
         .replace(/,/g, '.')
         .replace(/\s+/g, '');
 
-      // Nếu người dùng đang gõ dở phép tính ở cuối (VD: "200-43+"), tạm bỏ dấu thừa cuối để giữ kết quả trước đó
       expr = expr.replace(/[+\-*/.(]+$/, '');
       if (!expr) return 0;
 
-      // Chỉ cho phép số, toán tử cơ bản và dấu ngoặc
       if (!/^[0-9+\-*/().]+$/.test(expr)) return 0;
 
       let pos = 0;
@@ -697,7 +658,6 @@
       saveState();
     }
 
-    // Chèn dấu toán học ngay tại vị trí con trỏ mà không làm mất bàn phím
     document.querySelectorAll('.op-key').forEach(btn => {
       const insertOp = (e) => {
         e.preventDefault();
