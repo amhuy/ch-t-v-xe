@@ -38,7 +38,7 @@
     }
 
     .app {
-      width: 100%;
+      rwidth: 100%;
       max-width: 430px;
       display: flex;
       flex-direction: column;
@@ -265,7 +265,7 @@
     }
 
     /* Hàng Oto & Tiền mặt */
-    .num-input {
+    .num-input.count-pill{
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       background: #ffffff;
@@ -433,10 +433,6 @@
             <div class="item-name">Vé xe</div>
             <div class="item-sub">Đơn giá: × 5</div>
           </div>
-          <div class="right-badges">
-            <div class="count-pill" id="ve-count-pill">0 vé</div>
-            <div class="money-pill">= <span id="tien-ve">0</span></div>
-          </div>
         </div>
 
         <div class="formula-input-wrap">
@@ -455,6 +451,11 @@
         <div class="quick-ops">
           <button type="button" class="op-key plus" data-op="+">+</button>
           <button type="button" class="op-key minus" data-op="-">−</button>
+          <div class="right-badges">
+            <div class="count-pill" id="ve-count-pill">0 vé</div>
+            <div class="money-pill">= <span id="tien-ve">0</span></div>
+            
+          </div>
         </div>
       </div>
 
