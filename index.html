@@ -163,6 +163,11 @@
       display: flex;
       align-items: center;
     }
+    .huy{
+      border:1.5px;
+      width:100%;
+      
+    }
 
     .formula-input {
       width: 100%;
@@ -434,7 +439,6 @@
             autocomplete="off"
             autocorrect="off"
             spellcheck="false"
-            placeholder="VD: 200-43+60"
           />
           <button type="button" class="clear-field-btn" id="btn-clear-ve" aria-label="Xóa ô vé">×</button>
         </div>
@@ -442,16 +446,13 @@
         <div class="quick-ops">
           <button type="button" class="op-key plus" data-op="+">+</button>
           <button type="button" class="op-key minus" data-op="-">−</button>
-          <button type="button" class="op-key" data-op="*">×</button>
-          <button type="button" class="op-key" data-op="(">(</button>
-          <button type="button" class="op-key" data-op=")">)</button>
         </div>
       </div>
 
       <!-- Oto -->
       <div class="inline-row">
         <div class="left-info">
-          <div class="item-name">Oto</div>
+          <div class="item-name">Ô tô</div>
           <div class="item-sub">Đơn giá: × 30</div>
         </div>
         <input type="number" id="oto-input" class="num-input mid-input" inputmode="numeric" pattern="[0-9]*" placeholder="0" />
@@ -492,7 +493,7 @@
       <button type="button" class="action-btn primary" id="btn-copy">Copy báo cáo</button>
     </div>
   </div>
-
+<div class="huy">Bản quyền by Lưu Phuong Huy</div>
   <script>
     const veFormulaInput = document.getElementById('ve-formula');
     const btnClearVe = document.getElementById('btn-clear-ve');
